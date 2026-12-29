@@ -97,11 +97,10 @@ export function calcMasteryPct(item: VocabularyRow): number {
   }).score
 }
 
-/** 根据掌握度选状态色 */
-export function masteryStatusColor(pct: number): string {
-  if (pct >= 80) return 'var(--state-success)'
-  if (pct >= 40) return 'var(--state-warning)'
-  return 'var(--state-error)'
+/** 文字和进度条共用分界，文字单独选用高对比度色阶。 */
+export function masteryStatusColor(pct: number, usage: 'fill' | 'text' = 'fill'): string {
+  const state = pct >= 80 ? 'success' : pct >= 40 ? 'warning' : 'error'
+  return `var(--state-${state}${usage === 'text' ? '-text' : ''})`
 }
 
 /** 根据掌握度选状态标签 */

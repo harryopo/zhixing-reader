@@ -928,7 +928,7 @@ export default function DailyLearning() {
                         </p>
                       )
                     ) : (
-                      <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--state-warning)', fontStyle: 'italic' }}>
+                      <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--state-warning-text)', fontStyle: 'italic' }}>
                         本文尚未翻译，请点击右上角「翻译此文」
                       </p>
                     )}
@@ -1112,7 +1112,7 @@ export default function DailyLearning() {
                       padding: '0.5rem 0.75rem',
                       border: 'none',
                       background: 'transparent',
-                      color: 'var(--state-success)',
+                      color: 'var(--state-success-text)',
                       cursor: 'pointer',
                       display: 'flex',
                       alignItems: 'center',
@@ -1559,7 +1559,7 @@ export default function DailyLearning() {
                     padding: '0.5rem 0.75rem',
                     border: 'none',
                     background: 'transparent',
-                    color: 'var(--state-success)',
+                    color: 'var(--state-success-text)',
                     cursor: 'pointer',
                     display: 'flex',
                     alignItems: 'center',

@@ -851,7 +851,7 @@ export default function SettingsData() {
                     <strong style={{ display: 'block', fontSize: '0.92rem', fontWeight: 600, color: 'var(--foreground)' }}>
                       此操作将删除所有数据且不可恢复
                     </strong>
-                    <Tiny style={{ color: 'var(--state-error)' }}>
+                    <Tiny style={{ color: 'var(--state-error-text)' }}>
                       将清空本地 SQLite 数据库与全部缓存，且无法撤销。请务必先导出备份。
                     </Tiny>
                   </div>
@@ -962,15 +962,15 @@ export default function SettingsData() {
         }
         .status-badge.success {
           background: color-mix(in srgb, var(--state-success) 14%, transparent);
-          color: var(--state-success);
+          color: var(--state-success-text);
         }
         .status-badge.warning {
           background: color-mix(in srgb, var(--state-warning) 20%, transparent);
-          color: var(--state-warning);
+          color: var(--state-warning-text);
         }
         .status-badge.info {
           background: color-mix(in srgb, var(--state-info) 14%, transparent);
-          color: var(--state-info);
+          color: var(--state-info-text);
         }
         .status-badge.neutral {
           background: var(--secondary);

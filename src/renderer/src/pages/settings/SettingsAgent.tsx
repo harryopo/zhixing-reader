@@ -271,11 +271,11 @@ function StatusBadge({
 }) {
   const styles =
     tone === 'success'
-      ? { background: 'color-mix(in srgb, var(--state-success) 14%, transparent)', color: 'var(--state-success)' }
+      ? { background: 'color-mix(in srgb, var(--state-success) 14%, transparent)', color: 'var(--state-success-text)' }
       : tone === 'info'
-        ? { background: 'color-mix(in srgb, var(--state-info) 14%, transparent)', color: 'var(--state-info)' }
+        ? { background: 'color-mix(in srgb, var(--state-info) 14%, transparent)', color: 'var(--state-info-text)' }
         : tone === 'warning'
-          ? { background: 'color-mix(in srgb, var(--state-warning) 20%, transparent)', color: 'var(--state-warning)' }
+          ? { background: 'color-mix(in srgb, var(--state-warning) 20%, transparent)', color: 'var(--state-warning-text)' }
           : { background: 'var(--muted)', color: 'var(--muted-foreground)' }
   return (
     <span
@@ -848,9 +848,9 @@ export default function SettingsAgent() {
               const Icon = rule.tone === 'up' ? IconArrowUp : rule.tone === 'down' ? IconArrowDown : IconStable
               const iconToneStyle =
                 rule.tone === 'up'
-                  ? { background: 'color-mix(in srgb, var(--state-success) 18%, transparent)', color: 'var(--state-success)' }
+                  ? { background: 'color-mix(in srgb, var(--state-success) 18%, transparent)', color: 'var(--state-success-text)' }
                   : rule.tone === 'down'
-                    ? { background: 'color-mix(in srgb, var(--state-warning) 22%, transparent)', color: 'var(--state-warning)' }
+                    ? { background: 'color-mix(in srgb, var(--state-warning) 22%, transparent)', color: 'var(--state-warning-text)' }
                     : { background: 'var(--secondary)', color: 'var(--accent-foreground)' }
               return (
                 <div

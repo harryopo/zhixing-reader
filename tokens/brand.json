@@ -7,6 +7,12 @@
       "brass": { "$type": "color", "$value": "#b08d57", "$description": "缺口上的那一方「行」；对白仅 3.09:1，只做点缀不承载信息" },
       "paper": { "$type": "color", "$value": "#f5f1e8", "$description": "深底反白" }
     },
+    "status": {
+      "success": { "$type": "color", "$value": "#126335" },
+      "warning": { "$type": "color", "$value": "#885400" },
+      "error": { "$type": "color", "$value": "#ad2821" },
+      "info": { "$type": "color", "$value": "#065f46" }
+    },
     "emerald": {
       "50": { "$type": "color", "$value": "#ecfdf5" },
       "100": { "$type": "color", "$value": "#d1fae5" },

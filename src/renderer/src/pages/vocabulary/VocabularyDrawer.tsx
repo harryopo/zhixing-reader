@@ -28,7 +28,7 @@ function VocabularyDrawer({
   onDelete,
 }: VocabularyDrawerProps) {
   const masteryPct = calcMasteryPct(item)
-  const statusColor = masteryStatusColor(masteryPct)
+  const statusColor = masteryStatusColor(masteryPct, 'text')
   const statusLabel = masteryStatusLabel(masteryPct)
   /**
    * 这个词的「遗忘播报」——与复习页共用同一个模块，全应用只有一张嘴。
@@ -373,7 +373,7 @@ function VocabularyDrawer({
                     height: '100%',
                     width: `${masteryPct}%`,
                     borderRadius: 999,
-                    background: statusColor,
+                    background: masteryStatusColor(masteryPct),
                     transition: 'width 0.3s ease',
                   }}
                 />
@@ -458,7 +458,7 @@ function VocabularyDrawer({
             style={{
               background: 'transparent',
               border: 'none',
-              color: 'var(--state-error)',
+              color: 'var(--state-error-text)',
               fontSize: '0.85rem',
               fontWeight: 500,
               cursor: 'pointer',

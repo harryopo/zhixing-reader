@@ -584,7 +584,7 @@ export default function SettingsWeRead() {
             padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
             background: var(--secondary);
             border-radius: var(--radius);
-            color: var(--state-success, var(--primary));
+            color: var(--state-success-text);
             font-size: 0.84rem;
           }
           .form-field {

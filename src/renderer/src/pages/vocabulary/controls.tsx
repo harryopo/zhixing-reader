@@ -62,15 +62,15 @@ function MasteryBadge({ kind }: { kind: MasteryKind }) {
   const colors: Record<MasteryKind, { bg: string; color: string }> = {
     pending: {
       bg: 'color-mix(in srgb, var(--state-error) 12%, transparent)',
-      color: 'var(--state-error)',
+      color: 'var(--state-error-text)',
     },
     mastered: {
       bg: 'color-mix(in srgb, var(--state-success) 14%, transparent)',
-      color: 'var(--state-success)',
+      color: 'var(--state-success-text)',
     },
     new: {
       bg: 'color-mix(in srgb, var(--state-info) 12%, transparent)',
-      color: 'var(--state-info)',
+      color: 'var(--state-info-text)',
     },
   }
   const c = colors[kind]
@@ -104,13 +104,7 @@ interface ReviewRatingButtonProps {
   disabled?: boolean
 }
 function ReviewRatingButton({ rating, label, color, onClick, disabled = false }: ReviewRatingButtonProps) {
-  const colorMap: Record<ReviewRatingButtonProps['color'], string> = {
-    error: 'var(--state-error)',
-    warning: 'var(--state-warning)',
-    info: 'var(--state-info)',
-    success: 'var(--state-success)',
-  }
-  const c = colorMap[color]
+  const c = `var(--state-${color})`
   return (
     <button
       type="button"
@@ -119,7 +113,7 @@ function ReviewRatingButton({ rating, label, color, onClick, disabled = false }:
       style={{
         padding: 'calc(var(--spacing) * 4) calc(var(--spacing) * 3)',
         background: `color-mix(in srgb, ${c} 12%, transparent)`,
-        color: c,
+        color: `var(--state-${color}-text)`,
         border: '1px solid transparent',
         borderRadius: 'var(--radius)',
         cursor: disabled ? 'wait' : 'pointer',

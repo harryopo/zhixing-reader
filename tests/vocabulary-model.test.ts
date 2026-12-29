@@ -110,6 +110,12 @@ describe('calcMasteryPct：由 FSRS 状态推，不再用复习次数冒充', ()
 })
 
 describe('掌握度的色与标签：同一个 80 / 40 分界', () => {
+  it('状态文字与进度条使用不同色阶', () => {
+    expect(masteryStatusColor(80, 'text')).toBe('var(--state-success-text)')
+    expect(masteryStatusColor(40, 'text')).toBe('var(--state-warning-text)')
+    expect(masteryStatusColor(39, 'text')).toBe('var(--state-error-text)')
+  })
+
   it('边界值归到高档，边界外一档归下一档', () => {
     expect(masteryStatusColor(80)).toBe('var(--state-success)')
     expect(masteryStatusColor(79)).toBe('var(--state-warning)')

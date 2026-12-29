@@ -557,7 +557,7 @@ export default function SettingsAI() {
                   <div
                     className="form-hint"
                     data-dom-id="hint-plaintext-key"
-                    style={{ color: 'var(--state-warning)', marginTop: '0.4rem' }}
+                    style={{ color: 'var(--state-warning-text)', marginTop: '0.4rem' }}
                   >
                     本机系统加密不可用，API Key 以明文保存在 settings.json 中，请勿把该文件分享给他人。
                   </div>
@@ -961,9 +961,9 @@ export default function SettingsAI() {
           font-size: 0.8rem;
           white-space: nowrap;
         }
-        .badge-success { background: var(--muted); color: var(--state-success); }
-        .badge-error { background: var(--muted); color: var(--state-error); }
-        .badge-warning { background: var(--muted); color: var(--state-warning); }
+        .badge-success { background: var(--muted); color: var(--state-success-text); }
+        .badge-error { background: var(--muted); color: var(--state-error-text); }
+        .badge-warning { background: var(--muted); color: var(--state-warning-text); }
         .badge-muted { background: var(--muted); color: var(--muted-foreground); }
         .badge-dot {
           width: 6px;

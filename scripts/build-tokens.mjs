@@ -14,8 +14,8 @@ const SRC = join(ROOT, 'tokens/brand.json')
 const CSS_OUT = join(ROOT, 'src/renderer/src/styles/generated-palette.css')
 const TS_OUT = join(ROOT, 'src/renderer/src/design/palette.ts')
 
-/** 只有这两组进 CSS —— 其余色值仅图表用，别往全局塞死变量 */
-const CSS_GROUPS = ['brand', 'emerald']
+/** 只导出界面需要的色组，其余色值仅图表使用。 */
+const CSS_GROUPS = ['brand', 'emerald', 'status']
 
 const flat = (node) => (node.$value ? node.$value : Object.fromEntries(Object.entries(node).map(([k, v]) => [k, v.$value])))
 
