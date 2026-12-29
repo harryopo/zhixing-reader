@@ -12,4 +12,8 @@
   --emerald-600: #059669;
   --emerald-700: #047857;
   --emerald-900: #064e3b;
+  --status-success: #126335;
+  --status-warning: #885400;
+  --status-error: #ad2821;
+  --status-info: #065f46;
 }

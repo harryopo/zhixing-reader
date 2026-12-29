@@ -164,11 +164,12 @@ function lineOf(src: string, index: number): number {
   return src.slice(0, index).split('\n').length
 }
 
-function walk(dir: string, out: SourceFile[] = []): SourceFile[] {
+function walk(dir: string, out: SourceFile[] = [], includeCss = false): SourceFile[] {
   for (const entry of readdirSync(join(ROOT, dir), { withFileTypes: true })) {
     const rel = join(dir, entry.name).split('\\').join('/')
-    if (entry.isDirectory()) walk(rel, out)
-    else if (/\.(ts|tsx)$/.test(entry.name) && !/\.test\.|__tests__/.test(entry.name) && !rel.includes('/design/')) {
+    if (entry.isDirectory()) walk(rel, out, includeCss)
+    else if ((/\.tsx?$/.test(entry.name) || (includeCss && entry.name.endsWith('.css')))
+      && !/\.test\.|__tests__/.test(entry.name) && !rel.includes('/design/')) {
       out.push({ path: rel, src: readFileSync(join(ROOT, rel), 'utf8') })
     }
   }
@@ -234,5 +235,69 @@ describe('色值只有一份口径', () => {
     ]
     expect(fallbackCopies(ok), JSON.stringify(fallbackCopies(ok))).toEqual([])
     expect(themeUnstableLiterals(ok, map), JSON.stringify(themeUnstableLiterals(ok, map))).toEqual([])
+  })
+})
+
+/** WCAG 相对亮度：先在 sRGB 中合成徽章的半透明底色，再把各通道转到线性空间。 */
+function luminance(hex: string, tint = hex, alpha = 0): number {
+  const channel = (i: number) => {
+    const value = (color: string) => parseInt(color.slice(i, i + 2), 16)
+    const c = (value(hex) * (1 - alpha) + value(tint) * alpha) / 255
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+  }
+  return 0.2126 * channel(1) + 0.7152 * channel(3) + 0.0722 * channel(5)
+}
+
+describe('状态文字对比度（WCAG AA）', () => {
+  const css = TOKEN_CSS.map((p) => stripComments(readFileSync(join(ROOT, p), 'utf8'))).join('\n')
+  const light = blockDecls(css, /:root/)
+  const dark = blockDecls(css, /\.dark\b/)
+
+  // .dark 与 :root 同在 <html>，未重写的别名也要沿着暗档的引用链取值。
+  function theme(block: string) {
+    const tokens = new Map(tokenRawValues(block).map((d) => [d.name, d]))
+    return (name: string) => {
+      const seen = new Set<string>()
+      while (!seen.has(name)) {
+        seen.add(name)
+        const token = tokens.get(name)
+        if (!token) break
+        if (token.lits[0]) return token.lits[0]
+        name = token.refs[0]
+      }
+      throw new Error('无法解析色值 --' + name)
+    }
+  }
+
+  const day = theme(light)
+  const night = theme(light + dark)
+  it.each(['warning', 'error', 'success', 'info'])('%s 文字在两档均达到 4.5:1，暗档色值不变', (state) => {
+    const base = 'state-' + state
+    const text = base + '-text'
+    expect(night(text)).toBe(night(base))
+    for (const color of [day, night]) {
+      const fg = luminance(color(text))
+      const surfaces = ['background', 'card', 'muted', 'secondary'].map((key) => luminance(color(key)))
+      // 设置页的浅色徽章最多叠 22% 状态色，比白底更难读。
+      if (color === day) surfaces.push(luminance(day('card'), day(base), 0.22))
+      for (const bg of surfaces) {
+        const ratio = (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05)
+        expect(ratio, color(text)).toBeGreaterThanOrEqual(4.5)
+      }
+    }
+  })
+
+  it('文字不直接使用图表状态色（同时覆盖内联样式和 CSS，跳过背景和边框）', () => {
+    const direct = /(?<![\w-])color\s*:\s*['"]?var\(--state-(?:warning|error|success|info)(?=[,)])/g
+    const hits: string[] = []
+    for (const { path, src } of walk(RENDERER, [], true)) {
+      const code = stripComments(src)
+      for (const m of code.matchAll(direct)) {
+        // 只含图标的容器用 currentColor 传色，不承载文字。
+        if (/^[^<>]*>\s*<Icon\b[^>]*\/>\s*<\//.test(code.slice(m.index))) continue
+        hits.push(path + ':' + lineOf(src, m.index))
+      }
+    }
+    expect(hits).toEqual([])
   })
 })

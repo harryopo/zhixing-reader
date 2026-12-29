@@ -126,9 +126,9 @@ export function Trend({
   children: ReactNode
 }) {
   const colorMap: Record<TrendKind, string> = {
-    up: 'var(--chart-5)',
-    down: 'var(--chart-2)',
-    warning: 'var(--state-warning)',
+    up: 'var(--state-success-text)',
+    down: 'var(--state-error-text)',
+    warning: 'var(--state-warning-text)',
     default: 'var(--foreground)',
   }
   return (

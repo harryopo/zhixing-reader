@@ -88,6 +88,12 @@
   --state-error: var(--chart-2);
   --state-info: var(--chart-1);
 
+  /* 浅底文字单独加深，图表、进度条和徽章底色仍用原来的状态色。 */
+  --state-success-text: var(--status-success);
+  --state-warning-text: var(--status-warning);
+  --state-error-text: var(--status-error);
+  --state-info-text: var(--status-info);
+
   /* Typography scale — 补充缺失的字号/字重/行高 token */
   --font-size-xs: 0.75rem;    /* 12px */
   --font-size-sm: 0.875rem;   /* 14px */
@@ -141,6 +147,11 @@
   --chart-3: #fbbf24;
   --chart-4: var(--emerald-300);
   --chart-5: #4ade80;
+
+  --state-success-text: var(--state-success);
+  --state-warning-text: var(--state-warning);
+  --state-error-text: var(--state-error);
+  --state-info-text: var(--state-info);
 
   /* Sidebar — 与主色系一致 */
   --sidebar: #131316;
